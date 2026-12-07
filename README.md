@@ -1,93 +1,65 @@
-# AINotePro Recipes
+# AINotePro Recipes / 官方配方库
 
-Official collection of reusable learning configurations for [AINotePro](https://github.com/ernestyu/AINotePro), an AI-assisted learning add-on for Anki.
+[AiNotePro 插件](https://github.com/ernestyu/AINotePro) 的公开配方及说明。**这是配方的唯一维护位置。** 网站构建自动读取每个配方的 README，不需要另行维护网站索引。
 
-[English](#english) · [中文](#中文) · [CC BY 4.0](LICENSE)
+## 中文：如何新增配方
 
-## English
-
-### Purpose
-
-A recipe is a reusable configuration for a specific learning or card-processing task. It may contain Easy prompts, Advanced prompts, Audio Profiles, or a combination of them. A recipe can be used on its own or shared across multiple learning cases.
-
-This repository stores the actual configurations and any necessary public companion resources. The AINotePro website (planned at [www.ainotepro.org](https://www.ainotepro.org/)) will provide learning cases, explanations and a recipe index. The add-on itself handles importing and executing configurations.
-
-**Status:** Repository initialized; no reviewed recipes have been published yet.
-
-### Directory and format
-
-Each official recipe has a stable, lowercase, hyphen-separated ID and a native AINotePro Library file:
+1. 在插件内导出你准备好的 Library JSON。
+2. 在本仓库 recipes/ 下新建一个稳定的小写英文目录，例如 english-vocabulary。
+3. 上传 library.json，同时新建 README.md，按以下最小格式写入说明。
 
 ```text
-recipes/<recipe-id>/library.json
+recipes/
+  english-vocabulary/
+    library.json
+    README.md
 ```
 
-Optional companion files, such as a Note Type template or instructions required by the recipe, may live in the same directory. The Library JSON must be a native AINotePro export, not a new configuration format. The website index is maintained on the website side; this repository does not maintain a second catalog or copy the same configuration into multiple files.
+README.md 示例：
 
-### How to use a published recipe
+```markdown
+---
+mode: easy
+en:
+  title: English vocabulary
+  summary: Generate vocabulary learning cards.
+zh:
+  title: 英语词汇学习
+  summary: 生成词汇学习卡片。
+---
 
-1. Install the [AINotePro add-on](https://github.com/ernestyu/AINotePro/releases) and read the recipe's prerequisites and tested add-on version.
-2. In the add-on's Library, use **Load from GitHub** with the following coordinates for the selected recipe:
-   - Repository: `ernestyu/ainotepro-recipes`
-   - Branch: `main`
-   - Path: `recipes/<recipe-id>/library.json` (replace the placeholder with the actual recipe path).
-3. Alternatively, when local Import has been verified for that recipe, download the reviewed commit's JSON file and use the add-on's local Import.
-4. Configure the required Note Type, fields, model/provider, and audio service as applicable. Back up your Anki collection, test on a small set of notes and check the results before processing more cards.
-
-A Library file does not install Note Types, decks, templates, media, model/provider settings or credentials automatically. Import merges saved configurations according to the add-on's native rules; it is not automatic synchronization. A branch can change after review. Use the reviewed commit file when a fixed version is needed.
-
-### Contributions and support
-
-Official recipes are selected and reviewed by the maintainer. Only publish configurations that have been tested with the add-on and cleared of private material. Third-party recipes should normally remain in their authors' own public repositories; the website can link to them after review. Do not copy third-party materials without permission.
-
-See the [AINotePro project](https://github.com/ernestyu/AINotePro) for software information and [plugin Issues](https://github.com/ernestyu/AINotePro/issues) for software bugs and feature requests.
-
-### License
-
-Unless explicitly indicated otherwise, original recipes, prompts, accompanying learning materials and documentation in this repository are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). You may share and adapt them, including commercially, subject to the license terms. When sharing, give appropriate credit, link to the license and indicate changes. Suggested attribution: **AINotePro Recipes — ernestyu**, with a link to the source recipe and the license.
-
-Third-party material retains its applicable license and attribution. Separately identified software code, if added, may carry its own explicit license. The AINotePro name and logo are not granted trademark rights under this license.
-
-## 中文
-
-### 仓库定位
-
-本仓库用于归档 [AINotePro](https://github.com/ernestyu/AINotePro) 的官方可复用学习配方。配方解决一个具体学习或卡片处理任务，可以包含 Easy Prompt、Advanced Prompt、Audio Profiles，或这些配置的组合。一个配方可以独立使用，也可以被多个学习案例引用。
-
-本仓库负责实际配置和必要的公开配套资源；AINotePro 网站（计划使用 [www.ainotepro.org](https://www.ainotepro.org/)）负责应用案例、方法说明及配方索引；插件负责导入与执行。
-
-**当前状态：** 仓库已初始化，尚未发布经过审核的正式配方。
-
-### 目录与格式
-
-每个官方配方采用稳定的小写英文连字符 ID，按以下路径保存插件原生 Library 文件：
-
-```text
-recipes/<recipe-id>/library.json
+这里自由填写操作方法、配套文件说明或其他内容。
 ```
 
-必要的 Note Type 模板、补充说明等配套文件可保存在同一目录。Library JSON 使用插件原生导出格式，不建立新的配置协议。网站侧维护唯一的配方索引，本仓库不另建索引或重复保存同一配置。
+四种 mode：easy、advanced、audio、mixed。目录名就是 ID；默认展示，不需要审核记录、版本字段或手工编写坐标。可选在各语言添加 keywords（数组）、prerequisites（文本），共享字段 order（数字，较小的排前）、author、authorUrl、domains、tasks、features、relatedFiles；不用填写不需要的字段。status: draft 可暂不在网站展示，但此仓库本身是公开的。网站展示 YAML 中的标题、简介与可选说明，并链接完整 README。
 
-### 使用正式配方
+第三方配方：在本仓库建立仅包含 README.md 的目录，使用相同说明格式并在 YAML 添加原始坐标，例如：
 
-1. 安装 [AINotePro 插件](https://github.com/ernestyu/AINotePro/releases)，阅读配方的先决条件和实测插件版本。
-2. 在插件 Library 中使用 **Load from GitHub**，填写以下三项坐标：
-   - Repository：`ernestyu/ainotepro-recipes`
-   - Branch：`main`
-   - Path：`recipes/<recipe-id>/library.json`（替换为实际配方路径）。
-3. 如果该配方已验证本地 Import，也可以下载审核 commit 对应的 JSON 文件，在插件中本地导入。
-4. 根据实际需要配置 Note Type、字段、模型服务及语音服务。先备份 Anki 数据，用少量笔记测试，人工核对结果后再扩大处理范围。
+```yaml
+source:
+  repository: another-author/recipes
+  branch: main
+  path: recipes/example/library.json
+```
 
-Library 文件不会自动安装 Note Type、牌组、模板、媒体、模型服务设置或凭据。导入按插件原生规则合并已保存配置，不会自动同步远端更新。分支内容可能在审核后发生变化，需要固定版本时应使用审核 commit 对应的文件。
+不复制第三方配置。官方配方不用 source；网站自动推导为 ernestyu/ainotepro-recipes、main、recipes/<id>/library.json。网站不检查、解析或执行实际 Library 文件。
 
-### 贡献与支持
+提交到 main 后，到网站目录重新构建：
 
-正式配方由维护者选择和审核，仅发布经过实际插件验证、且不包含私密资料的配置。第三方配方原则上保留在原作者的公开仓库，由网站审核后链接，不未经授权复制。
+```bash
+docker compose build --build-arg RECIPES_REFRESH="$(date +%s)" && docker compose up -d
+```
 
-软件相关信息见 [AINotePro 项目](https://github.com/ernestyu/AINotePro)，软件 Bug 与功能建议通过 [插件 Issues](https://github.com/ernestyu/AINotePro/issues) 提交。
+或本地 npm run build。无需修改网站仓库。详见 [网站使用指南](https://github.com/ernestyu/ainotepro-website/blob/development/website-rebuild-20261207/README.md)。
 
-### 许可协议
+## English: add a recipe
 
-除非另有明确说明，本仓库原创配方、Prompt、配套学习材料及说明文档采用 [CC BY 4.0 国际许可协议](LICENSE)。允许使用、修改、分享及商业使用；分享时须按协议适当署名、提供许可证链接并说明修改。建议署名：**AINotePro Recipes — ernestyu**，并附源配方与许可证链接。
+Export the prepared Library in the add-on. Create recipes/<id>/library.json and README.md using the bilingual frontmatter example above. The website discovers README files at build time; it does not read or validate the Library. The directory supplies the ID and default GitHub coordinates. A third-party entry only needs README.md with a source mapping to the original repository, branch and path. Optional fields and draft behavior are described above. Rebuild the website after publishing; there is no separate website catalog to maintain.
 
-第三方资料保留其原有许可证和署名。日后如加入单独标明的程序代码，可使用独立明确的代码许可证。此许可不授予 AINotePro 名称及 Logo 的商标权利。
+## Import / 导入
+
+在插件 Library 中选择 Load from GitHub，使用网站展示的 Repository、Branch、Path。也可在 GitHub 下载配置后自行使用插件支持的导入方式。配方说明、配置及配套资源由作者维护；网站只提供文本和链接。
+
+## License / 许可
+
+Original recipes, prompts and documentation are licensed under [CC BY 4.0](LICENSE) unless stated otherwise. Attribute **AINotePro Recipes — ernestyu**, link the source and license, and indicate changes. Third-party materials retain their own licenses. The name and logo are not granted trademark rights under this license.
