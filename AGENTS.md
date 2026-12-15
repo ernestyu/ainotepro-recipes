@@ -1,5 +1,27 @@
-# AINotePro Recipes — Maintenance Rules
+# AINotePro Recipes — 配方仓库维护规则
 
-Read [README.md](README.md). This public repository is the sole source of recipe configurations and their website descriptions. Keep official resources in recipes/<id>/library.json and README.md. For third-party entries, use README.md with original source coordinates; do not mirror configurations. Maintain stable directory IDs. Use the README frontmatter described in README.md; do not maintain a second catalog or request separate website updates. The website reads descriptions at build time.
+## 1. 仓库定位
 
-The author determines what is ready to publish. Do not introduce approval records, mandatory plugin tests, size limits, resource certification, CI or sync jobs. Keep private material and credentials out of the public repository. Respect licenses and attribution; original content is CC BY 4.0 under LICENSE unless stated otherwise. Do not change plugin code, external services or production deployment without authorization.
+先阅读 README.md。本仓库是公开配方及说明的唯一维护位置，与插件私人 Library、私人 GitHub 配置仓库完全独立。不得自动导入、同步或公开私人配置。
+
+## 2. 文件结构与元数据
+
+每个配方独占一个 UTF-8 Markdown 文件 recipes/<id>.md。文件名即稳定 ID，仅使用小写英文字母、数字及词间单个连字符。文件由 YAML Front Matter 和完整提示词正文组成，不使用独立配方目录、library.json、额外 README 或第二份索引。不得在 YAML 重复定义 id 或 prompt。
+
+正式配方必须包含 zh.title、zh.summary、en.title、en.summary，以及结束分隔线后的完整非空提示词。可选字段及枚举以 README.md 为准。inputs、outputs 为有序数组，每项 name 为实际字段名，zh、en 为可选说明。不得虚构字段或功能；未知信息可省略。
+
+## 3. 提示词保真
+
+用户提供的正式提示词必须原样保存。不得擅自改写、翻译、总结、删减或优化；不得修改变量、OUT 指令、JSON 合同、HTML 标记、示例、空格或换行结构；不得用 Markdown 代码围栏包裹正文。网站读取时仅将 CRLF 转为 LF。可独立编写双语元数据。发现潜在问题时单独提出建议，未经作者批准不修改原文。
+
+## 4. 独立配方与工作流
+
+配方独立维护。若存在自然使用顺序，可在双语简介或 example 中说明输入输出和前后关系，不引入强制配方依赖、自动执行链或额外工作流配置。输入字段必须已具备相应内容才能执行该配方。
+
+## 5. 发布
+
+作者决定是否公开。获准新增或修改的文件提交 main，网站构建自动读取公开 main 的固定提交，不维护第二份目录。Git 推送不自动上线；作者在网站项目目录运行 ./scripts/publish.sh publish 更新网站。可先运行 build-only 验证格式。不得擅自操作生产部署。
+
+## 6. 隐私、许可与边界
+
+不得提交密钥、私人服务器配置、私人学习数据或未获公开授权的内容。draft 只是不在网站展示，仍是公开文件。原创提示词及说明默认遵循 LICENSE（CC BY 4.0），保留署名、来源、许可及修改说明；第三方材料遵循原许可。不得引入审批记录、强制插件测试、内容认证、CI、自动同步任务或无关机制，不修改插件或外部服务。

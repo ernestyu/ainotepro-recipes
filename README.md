@@ -1,64 +1,72 @@
-# AINotePro Recipes / 官方配方库
+# AINotePro Recipes / 公开配方库
 
-[AiNotePro 插件](https://github.com/ernestyu/AINotePro) 的公开配方及说明。**这是配方的唯一维护位置。** 网站构建自动读取每个配方的 README，不需要另行维护网站索引。
+[AiNotePro 插件](https://github.com/ernestyu/AINotePro) 的公开提示词及说明。这里是公开配方的唯一维护位置，与插件私人 Library 和私人配置仓库独立。网站静态构建自动读取本仓库 main，无须另外维护索引。
 
-## 中文：如何新增配方
+## 中文：新增配方
 
-1. 在插件内导出你准备好的 Library JSON。
-2. 在本仓库 recipes/ 下新建一个稳定的小写英文目录，例如 english-vocabulary。
-3. 上传 library.json，同时新建 README.md，按以下最小格式写入说明。
+在 recipes/ 下建立一个 UTF-8 Markdown 文件，例如 recipes/english-speaking-scenario.md。文件名即稳定 ID，使用小写英文字母、数字和词间单个连字符。每个配方独占一份文件，不需要导出 Library JSON。
 
-```text
-recipes/
-  english-vocabulary/
-    library.json
-    README.md
-```
-
-README.md 示例：
+示例（下列正文只是格式示例，不是正式配方）：
 
 ```markdown
 ---
-mode: easy
-en:
-  title: English vocabulary
-  summary: Generate vocabulary learning cards.
+status: published
+author: ernestyu
+mode: advanced
+order: 10
+domains: [language]
+tasks: [enhancement, practice]
+features: [text]
 zh:
-  title: 英语词汇学习
-  summary: 生成词汇学习卡片。
+  title: 口语情境
+  summary: 根据原句和翻译生成练习情境。
+  keywords: [口语, 情境]
+en:
+  title: Speaking scenario
+  summary: Generate a practice scenario from a sentence and its translation.
+  keywords: [speaking, scenario]
+inputs:
+  - {name: Text, zh: 原句, en: Original sentence}
+  - {name: Translation, zh: 中文翻译, en: Chinese translation}
+outputs:
+  - {name: Scenario, zh: 情境, en: Scenario}
 ---
-
-这里自由填写操作方法、配套文件说明或其他内容。
+根据 {Text} 和 {Translation} 生成口语情境。
+{OUT:Scenario}
 ```
 
-四种 mode：easy、advanced、audio、mixed。目录名就是 ID；默认展示，不需要审核记录、版本字段或手工编写坐标。可选在各语言添加 keywords（数组）、prerequisites（文本），共享字段 order（数字，较小的排前）、author、authorUrl、domains、tasks、features、relatedFiles；不用填写不需要的字段。status: draft 可暂不在网站展示，但此仓库本身是公开的。网站展示 YAML 中的标题、简介与可选说明，并链接完整 README。
+正式发布必需 zh、en 各自的 title 和 summary，以及结束分隔线后的完整非空提示词。不要在 YAML 中填写 id 或 prompt。正文不加代码围栏，不改原文，包括空格、空行、缩进、HTML 标记、变量和输出要求；网站仅将 CRLF 转 LF。
 
-第三方配方：在本仓库建立仅包含 README.md 的目录，使用相同说明格式并在 YAML 添加原始坐标，例如：
+可选字段：
+- status: published（默认）或 draft。草稿不进入网站，但 GitHub 仍公开。
+- author: 作者；order: 数值，小的排前，同序按 ID 排列。
+- mode: easy、advanced、audio、mixed；未填只在全部中显示。
+- domains: language、course、research、exam、other。
+- tasks: creation、enhancement、transformation、evaluation、practice。
+- features: text、ocr、audio。
+- zh/en 可分别添加 keywords（字符串数组）及 example（字符串）。
+- inputs/outputs: 有序数组，每项 name 必填、zh/en 说明选填；可省略或为空。
 
-```yaml
-source:
-  repository: another-author/recipes
-  branch: main
-  path: recipes/example/library.json
-```
+配方可独立使用；若多个配方按顺序补充字段，在说明中指出先后关系即可，不建立强制依赖。提示词修改须由作者批准。详细维护规则见 [AGENTS.md](AGENTS.md)。
 
-不复制第三方配置。官方配方不用 source；网站自动推导为 ernestyu/ainotepro-recipes、main、recipes/<id>/library.json。网站不检查、解析或执行实际 Library 文件。
+## 使用与网站更新
 
-提交到 main 后，到网站目录重新构建：
+从网站配方详情复制完整提示词，在插件中按配方声明的模式配置实际输入、输出字段。这里保存的是提示词及元数据，而不是可直接通过 Load from GitHub 导入的私人 Library JSON。
+
+将获准公开的文件提交到 main 后，在网站仓库运行：
 
 ```bash
-docker compose build --build-arg RECIPES_REFRESH="$(date +%s)" && docker compose up -d
+./scripts/publish.sh build-only
+./scripts/publish.sh publish
 ```
 
-或本地 npm run build。无需修改网站仓库。详见 [网站使用指南](https://github.com/ernestyu/ainotepro-website/blob/development/website-rebuild-20261207/README.md)。
+前者仅验证构建，后者由作者在配置好正式目标后执行。日常发布也可直接运行 publish。网站读取本轮固定的公开 main 提交。无需修改网站代码，Git 推送不会自动上线。详见[网站维护指南](https://github.com/ernestyu/ainotepro-website/blob/main/README.md)。
 
-## English: add a recipe
+## English: add and use a recipe
 
-Export the prepared Library in the add-on. Create recipes/<id>/library.json and README.md using the bilingual frontmatter example above. The website discovers README files at build time; it does not read or validate the Library. The directory supplies the ID and default GitHub coordinates. A third-party entry only needs README.md with a source mapping to the original repository, branch and path. Optional fields and draft behavior are described above. Rebuild the website after publishing; there is no separate website catalog to maintain.
+Create one UTF-8 file at recipes/<stable-id>.md using the bilingual YAML example above. Each published recipe requires English and Chinese titles and summaries and the full original prompt after the closing delimiter. All other fields are optional; keep IDs stable and use the listed taxonomy values. Do not wrap or edit the prompt. Drafts remain public in Git.
 
-## Import / 导入
-
-在插件 Library 中选择 Load from GitHub，使用网站展示的 Repository、Branch、Path。也可在 GitHub 下载配置后自行使用插件支持的导入方式。配方说明、配置及配套资源由作者维护；网站只提供文本和链接。
+Copy the prompt into AINotePro and configure its input and output fields. These Markdown files are not private Library JSON exports. Recipes may be used independently or in a documented sequence. Push approved content to main, then rebuild or publish from the website checkout using the commands above. There is no separate catalog or automatic deployment.
 
 ## License / 许可
 
