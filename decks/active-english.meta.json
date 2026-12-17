@@ -1,0 +1,26 @@
+{
+  "id": "active-english",
+  "kind": "demo-deck",
+  "status": "published",
+  "author": "ernestyu",
+  "order": 10,
+  "updated": "2026-12-17",
+  "min_anki_version": "23.10",
+  "package": {
+    "path": "decks/Active-English.apkg",
+    "bytes": 40042972,
+    "sha256": "a51f19968d7469842ad10338fb62c0f3b38cad66d2bac9bd2c283654b1872c13"
+  },
+  "note_count": 1,
+  "card_count": 1,
+  "zh": {
+    "title": "Active English 英语主动表达演示牌组",
+    "summary": "一张完整示例卡，用于体验 Active English 的卡片呈现、媒体与导入流程。",
+    "description": "这是一个轻量演示牌组，不是完整词库。导入后可以直接查看一张实际 Anki 卡片及其随包附带的资源，用来判断这种主动表达练习形式是否适合自己的学习流程。"
+  },
+  "en": {
+    "title": "Active English Demo Deck",
+    "summary": "One complete example card for trying the Active English card presentation, media, and import flow.",
+    "description": "This is a small demonstration deck, not a complete vocabulary collection. Import it to inspect one real Anki card and its packaged resources, then decide whether this active-expression practice format suits your own learning workflow."
+  }
+}

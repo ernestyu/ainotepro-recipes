@@ -2,13 +2,15 @@
 
 ## 1. Purpose and authorization
 
-Read [README.md](README.md), [INDEX.md](INDEX.md), and their Chinese counterparts first. This repository is the sole public source of recipes, separate from private plugin Libraries and configuration repositories. Prefer a small number of representative and reusable real learning examples rather than attempting to cover every subject or task. Publish only content explicitly authorized by the author. Never import or sync a private Library automatically.
+Read [README.md](README.md), [INDEX.md](INDEX.md), [DECKS.md](DECKS.md), and their Chinese counterparts first. This repository is the sole public source of recipes and demo decks, separate from private plugin Libraries and configuration repositories. Prefer a small number of representative and reusable real learning examples rather than attempting to cover every subject or task. Publish only content explicitly authorized by the author. Never import or sync a private Library automatically.
 
-## 2. Categories and structure
+## 2. Recipes and demo-deck structure
 
 Each recipe has its own `recipes/<category>/<id>/` directory containing `meta.json`, `en.md`, and `zh.md`. The current categories are `university-courses`, `secondary-school`, and `language-learning`. The first directory level groups recipes by learning domain or educational stage; the second identifies an individual recipe. Choose the closest learning context. Do not create categories for individual subjects, learning methods, or processing tasks. Speaking practice, vocabulary learning, and sentence analysis belong under `language-learning`; use existing metadata fields to describe tasks and features. IDs must consist of lowercase English letters, digits, and single separating hyphens, and must be globally unique. Keep existing IDs stable, even if a category changes.
 
-Store shared metadata in meta.json. Published recipes require zh.title, zh.summary, en.title, and en.summary. For optional fields and permitted values, see README.md. Do not duplicate id or prompt in metadata or invent fields or capabilities. No private Library JSON or additional machine-readable index is needed.
+Store shared recipe metadata in `meta.json`. Published recipes require zh.title, zh.summary, en.title, and en.summary. For optional fields and permitted values, see README.md. Do not duplicate id or prompt in recipe metadata or invent fields or capabilities. No private Library JSON or additional global machine-readable index is needed.
+
+A published demo deck consists of its `.apkg` package and a sidecar `decks/<stable-id>.meta.json`. The metadata ID is the stable plugin identity and may differ from the package filename. It must identify the package path, exact byte size, SHA-256 checksum, minimum Anki version, and complete English/Chinese title, summary, and description. A demo deck with missing, stale, or unverified package metadata is not published. Optional preview paths remain inside `decks/`; never put external download URLs, credentials, or private data in metadata.
 
 ## 3. Bilingual and complete prompts
 
@@ -20,13 +22,13 @@ Preserve the author's approved original prompt. Do not shorten, optimize, or rew
 
 Each recipe is independently usable. Do not introduce mandatory dependencies, automatic execution chains, or extra workflow configuration. Describe natural sequencing in the metadata example. OCR must use Easy mode for a separate image-to-text pass (Source → Text), with Image Recognition enabled and without translation, explanation, or review in the same pass. Easy mode runs one source-field-to-destination-field task per pass and may batch notes of the same type. After OCR, the learner compares and corrects the text against the screenshot manually before generating explanations. Do not add a machine OCR-review recipe.
 
-## 5. Agent workflow for adding, updating, or deleting a recipe
+## 5. Agent workflow for recipes and demo decks
 
-1. Read the existing categories, recipes, both standalone indexes, and the author's authorization. Check for duplicate teaching purposes.
-2. Confirm the stable ID, mode, fields, and metadata. Create the recipe directory and its three files in the appropriate category.
-3. Check both complete prompts, single fences, variables, and input/output contracts. Update the two-column tables in [INDEX.md](INDEX.md) and [INDEX.zh.md](INDEX.zh.md), linking to the corresponding language file and providing a concise application summary. Include every published recipe. Keep the two README files concise, with links to the standalone indexes rather than repeating their contents.
-4. Before deletion or renaming, check website references, index links, and build compatibility; repair affected references as necessary. Preserve unrelated recipes.
-5. Check the Git diff, metadata JSON, directory structure, fence integrity, and index coverage and links. Commit authorized changes to main. Do not introduce content certification, mandatory plugin testing, CI, or extra approval mechanisms.
+1. Read the existing categories, recipes, demo decks, both recipe indexes, both demo-deck indexes, and the author's authorization. Check for duplicate teaching purposes.
+2. For a recipe, confirm stable ID, mode, fields, metadata, and both complete prompts. For a demo deck, confirm stable ID, package path, exact byte count, SHA-256 from the final package bytes, compatibility, localized description, and whether previews or linked recipes are accurate.
+3. Create the authorized files in the appropriate location. Update both recipe indexes for a published recipe, or both demo-deck indexes for a published demo deck. Keep the two README files concise, with links to the standalone indexes rather than repeating their contents.
+4. Before deletion or renaming, check website references, index links, package metadata paths, and plugin compatibility; repair affected references as necessary. Preserve unrelated resources.
+5. Check the Git diff, metadata JSON, directory structure, prompt fence integrity, index coverage/links, and package checksum. Commit authorized changes to main. Do not introduce content certification, mandatory plugin testing, CI, or extra approval mechanisms.
 
 ## 6. Publication, privacy, and licensing
 

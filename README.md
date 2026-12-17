@@ -2,15 +2,23 @@
 
 [简体中文](README.zh.md) · [AINotePro website](https://ainotepro.org/) · [Anki add-on](https://github.com/ernestyu/AINotePro)
 
-A small collection of representative AI-assisted learning recipes for Anki. Each recipe is a practical example that learners can adapt to their own subjects, languages, and goals. This is the public recipe repository, not a private plugin Library export.
+A small collection of representative AI-assisted learning recipes and demo decks for Anki. Each item is a practical example that learners can adapt to their own subjects, languages, and goals. This is the public resource repository, not a private plugin Library export.
 
 ## Recipe index
 
 [Browse all recipes by category →](INDEX.md)
 
+## Demo deck index
+
+[Browse demo decks →](DECKS.md)
+
+Demo decks are intentionally small examples for trying card presentation and import. They are not a distribution channel for a large public vocabulary library.
+
 ## How to use
 
 Open the recipe in your preferred language and use the copy button on its fenced prompt block. In AINotePro, select the mode and map the fields described in the recipe directory's `meta.json`. Copy the prompt content only, without the fence markers. Translate or adapt the teaching language and examples to your learning goals as needed; the OCR recipe always preserves the source language.
+
+A demo deck can be downloaded from its index entry and imported with Anki. It contains its own note types, card templates, cards, and packaged media. Check its sidecar metadata before downloading: it states the intended use, Anki compatibility, exact package size, and SHA-256 checksum. The AINotePro Resources tab will offer the same public demo decks once that feature is released.
 
 OCR is a separate Easy-mode pass: enable Image Recognition and transcribe Source to Text. Then personally compare the transcription with the screenshot and correct it before generating an explanation. The workflow does not use a machine OCR-review recipe or an automatic chain. Easy mode means one source/destination task per pass, not necessarily one note per batch.
 
@@ -29,8 +37,19 @@ Categories: `university-courses`, `secondary-school`, `language-learning` (inclu
 
 - `meta.json` holds shared metadata. Required for published recipes: `en.title`, `en.summary`, `zh.title`, `zh.summary`. Optional: status (published default, or draft), author, mode (easy, advanced, audio, mixed), order, domains (language, course, research, exam, other), tasks (creation, enhancement, transformation, evaluation, practice), features (text, ocr, audio), language-specific keywords and example, and ordered inputs/outputs with name and optional en/zh descriptions. See an existing metadata file for an example. Do not duplicate the ID or prompt in metadata.
 - Each language Markdown file contains exactly one fenced code block with the complete prompt. The opening and closing lines are three backticks; no language tag or text outside the block. The fence is for Markdown display and copying, not part of the executable prompt.
-- Maintain both language versions. Preserve the approved source prompt, variables, field names, OUT directives, JSON/HTML contracts, examples, formatting and teaching purpose. Translate the counterpart faithfully; adapt the output explanation language explicitly where applicable. OCR preserves the original language and speaking scenarios remain English.
+- Maintain both language versions. Preserve the approved source prompt, variables, field names, OUT directives, JSON/HTML contracts, examples, formatting and teaching purpose. Translate the counterpart faithfully; adapt the output explanation language explicitly where applicable. OCR preserves the original language and speaking scenarios remain in English.
 - Add or update the two-column entry in **both** standalone indexes ([INDEX.md](INDEX.md) and [INDEX.zh.md](INDEX.zh.md)). The indexes are for navigation only; the website reads recipe directories directly.
+
+## Add or update a demo deck
+
+Use a package plus its sidecar metadata:
+
+```text
+decks/<package-filename>.apkg
+decks/<stable-id>.meta.json
+```
+
+The stable ID in the metadata is lowercase and globally unique. The package may keep a different user-facing filename. Published metadata requires `id`, `kind: "demo-deck"`, `status: "published"`, `min_anki_version`, a `package` object containing `path`, `bytes`, and `sha256`, and complete `en`/ `zh` title, summary, and description. Optional values include `order`, `updated`, `note_count`, `card_count`, previews, and related recipe IDs. Update both demo-deck indexes whenever a published demo changes. Do not publish secrets, personal study data, or an unverified package checksum.
 
 See [AGENTS.md](AGENTS.md) for the full maintenance rules.
 
