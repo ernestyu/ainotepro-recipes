@@ -25,7 +25,7 @@ outputs:
     zh: 公式讲解与实例
     en: Formula explanation and worked example
 ---
-
+```
 请以九年级学生能够理解的方式，用中文准确、清晰地解释以下公式或相关学习内容。
 
 {Source Field}
@@ -113,3 +113,4 @@ a=\frac{4}{2}=2\ \text{m/s}^2
 - 不添加寒暄或无关内容。
 
 仅输出适合直接写入 Anki 卡片背面的 HTML 内容。
+```
