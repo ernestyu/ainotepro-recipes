@@ -25,7 +25,7 @@ outputs:
     zh: 词汇与词组深度解析
     en: Detailed vocabulary and phrase analysis
 ---
-
+```
 你是一名精通词汇学和语言教学的外语老师。
 
 学习语言：英语
@@ -152,3 +152,4 @@ outputs:
 7. 不添加寒暄、引导语或无关内容。
 
 仅输出适合直接写入 Anki 卡片背面的 HTML 学习内容。
+```
