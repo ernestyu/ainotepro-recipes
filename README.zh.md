@@ -25,7 +25,7 @@ recipes/<分类>/<稳定ID>/
   zh.md
 ```
 
-分类：大学课程 `university-courses`，中学课程 `secondary-school`，外语学习 `language-learning`，口语训练 `speaking-practice`。选择最合适的一个分类，ID 使用小写英文字母、数字和单个词间连字符，全仓库唯一。
+分类：大学课程 `university-courses`，中学课程 `secondary-school`，外语学习 `language-learning`（包括词汇学习、句子解析和口语训练）。一级目录按学习领域或教育阶段分类，不按具体学习方法或处理任务分类；二级目录为单个配方。ID 使用小写英文字母、数字和单个词间连字符，全仓库唯一。
 
 - `meta.json` 保存共享元数据；正式配方须包含 en.title、en.summary、zh.title、zh.summary。可选字段：status（published 默认或 draft）、author、mode（easy、advanced、audio、mixed）、order、domains（language、course、research、exam、other）、tasks（creation、enhancement、transformation、evaluation、practice）、features（text、ocr、audio）、各语言 keywords 与 example、有序 inputs/outputs（name 必填、en/zh 说明选填）。参考已有文件；不重复填写 ID 或正文。
 - `en.md`、`zh.md` 各自只包含一个三反引号代码围栏，里面放完整提示词。围栏外不再加入正文或说明，不加语言标识；围栏仅用于 Markdown 展示和一键复制，不属于实际提示词。

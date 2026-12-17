@@ -6,7 +6,7 @@ Read [README.md](README.md), [INDEX.md](INDEX.md), and their Chinese counterpart
 
 ## 2. Categories and structure
 
-Each recipe has its own `recipes/<category>/<id>/` directory containing `meta.json`, `en.md`, and `zh.md`. The current categories are `university-courses`, `secondary-school`, `language-learning`, and `speaking-practice`. Choose the closest learning context; do not create a category for each individual subject. IDs must consist of lowercase English letters, digits, and single separating hyphens, and must be globally unique. Keep existing IDs stable, even if a category changes.
+Each recipe has its own `recipes/<category>/<id>/` directory containing `meta.json`, `en.md`, and `zh.md`. The current categories are `university-courses`, `secondary-school`, and `language-learning`. The first directory level groups recipes by learning domain or educational stage; the second identifies an individual recipe. Choose the closest learning context. Do not create categories for individual subjects, learning methods, or processing tasks. Speaking practice, vocabulary learning, and sentence analysis belong under `language-learning`; use existing metadata fields to describe tasks and features. IDs must consist of lowercase English letters, digits, and single separating hyphens, and must be globally unique. Keep existing IDs stable, even if a category changes.
 
 Store shared metadata in meta.json. Published recipes require zh.title, zh.summary, en.title, and en.summary. For optional fields and permitted values, see README.md. Do not duplicate id or prompt in metadata or invent fields or capabilities. No private Library JSON or additional machine-readable index is needed.
 

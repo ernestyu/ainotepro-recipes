@@ -25,7 +25,7 @@ recipes/<category>/<stable-id>/
   zh.md
 ```
 
-Categories: `university-courses`, `secondary-school`, `language-learning`, `speaking-practice`. Choose the closest category. Use lowercase letters, digits and single hyphens for identifiers; the recipe ID is globally unique.
+Categories: `university-courses`, `secondary-school`, `language-learning` (including vocabulary, sentence analysis, and speaking practice). Choose a learning domain or educational stage, not a learning method or processing task. Use lowercase letters, digits and single hyphens for identifiers; the recipe ID is globally unique.
 
 - `meta.json` holds shared metadata. Required for published recipes: `en.title`, `en.summary`, `zh.title`, `zh.summary`. Optional: status (published default, or draft), author, mode (easy, advanced, audio, mixed), order, domains (language, course, research, exam, other), tasks (creation, enhancement, transformation, evaluation, practice), features (text, ocr, audio), language-specific keywords and example, and ordered inputs/outputs with name and optional en/zh descriptions. See an existing metadata file for an example. Do not duplicate the ID or prompt in metadata.
 - Each language Markdown file contains exactly one fenced code block with the complete prompt. The opening and closing lines are three backticks; no language tag or text outside the block. The fence is for Markdown display and copying, not part of the executable prompt.
