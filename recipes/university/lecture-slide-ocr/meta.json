@@ -1,0 +1,51 @@
+{
+  "status": "published",
+  "author": "ernestyu",
+  "mode": "easy",
+  "order": 30,
+  "domains": [
+    "course"
+  ],
+  "tasks": [
+    "transformation"
+  ],
+  "features": [
+    "ocr"
+  ],
+  "zh": {
+    "title": "学术课件高保真转写",
+    "summary": "将课程截图转换为适合 Anki 的可编辑文本，保留原始文字、数学公式、表格、代码和逻辑结构。",
+    "keywords": [
+      "OCR",
+      "课程课件",
+      "数学公式",
+      "MathJax"
+    ],
+    "example": "在 Easy 模式启用图片识别，仅执行 Source → Text 的 OCR 转写任务；完成后由学习者对照原图校对。"
+  },
+  "en": {
+    "title": "High-Fidelity Lecture Slide Transcription",
+    "summary": "Convert lecture screenshots into editable Anki content while preserving text, equations, tables, code, and logical structure.",
+    "keywords": [
+      "OCR",
+      "lecture slides",
+      "equations",
+      "MathJax"
+    ],
+    "example": "Enable Image Recognition in Easy mode and run only the Source → Text transcription task. Manually compare the result with the original screenshot afterwards."
+  },
+  "inputs": [
+    {
+      "name": "Source",
+      "zh": "课程截图",
+      "en": "Lecture screenshot"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Text",
+      "zh": "可编辑的课件原文",
+      "en": "Editable lecture content"
+    }
+  ]
+}

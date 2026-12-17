@@ -1,33 +1,4 @@
----
-status: published
-author: ernestyu
-mode: advanced
-order: 20
-domains: [language]
-tasks: [enhancement, practice]
-features: [text]
-zh:
-  title: 英语口语亮点解析与例句拓展
-  summary: 结合目标英文句子与口语情境，分析核心表达的地道用法、交际功能和语气，并通过两个例句训练表达迁移能力。
-  keywords: [英语口语, 地道表达, 例句拓展]
-  example: 使用已有 Scenario（可由口语情境生成配方提供）与 Text 生成 Takeaway，无须再次生成情境。
-en:
-  title: English Speaking Insights and Example Expansion
-  summary: Analyse natural usage and conversational tone in context, and provide two example sentences for transferring the expression to new situations.
-  keywords: [speaking, natural expressions, example expansion]
-  example: Use Text and an existing Scenario, optionally produced by the scenario generation recipe, to generate Takeaway.
-inputs:
-  - name: Text
-    zh: 目标英文句子
-    en: Target English sentence
-  - name: Scenario
-    zh: 口语练习情境
-    en: Speaking practice scenario
-outputs:
-  - name: Takeaway
-    zh: 核心口语亮点及拓展例句
-    en: Key speaking insight and additional examples
----
+```
 你是一名英语口语教练。目标句子均是我精心挑选的日常实用表达，请帮我拆解它的地道之处，并通过拓展例句帮我练成条件反射。
 
 目标英文句子：{Text}
@@ -51,3 +22,4 @@ outputs:
 Generate the following:
 {OUT:Takeaway}
 Generate one structured Chinese learning note with two example sentences following all the rules above and return it as the Takeaway value in the required JSON object.
+```

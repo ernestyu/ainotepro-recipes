@@ -1,30 +1,3 @@
----
-status: published
-author: ernestyu
-mode: easy
-order: 50
-domains: [course]
-tasks: [enhancement]
-features: [text]
-zh:
-  title: 中学科学概念解析
-  summary: 通过关键词解释、概念描述和具体实例，帮助中学生理解课本中的科学知识和自然现象。
-  keywords: [中学, 科学概念, 物理, 概念理解]
-  example: 以光的折射为例，先解释入射光线、法线、折射角等术语，再解释光为什么发生折射。
-en:
-  title: School Science Concept Explanation
-  summary: Help secondary school students understand scientific concepts and natural phenomena through terminology, clear explanations, and concrete examples.
-  keywords: [secondary school, science, physics, conceptual understanding]
-  example: Explain light refraction by introducing incident rays, the normal, and angles of refraction before explaining the phenomenon.
-inputs:
-  - name: Text
-    zh: 课本原文或科学概念
-    en: Textbook content or scientific concept
-outputs:
-  - name: Explanation
-    zh: 科学概念讲解
-    en: Scientific concept explanation
----
 ```
 请以九年级学生能够理解的方式，用中文准确、清晰地解释以下学习内容。
 

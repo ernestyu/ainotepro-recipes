@@ -1,0 +1,53 @@
+{
+  "status": "published",
+  "author": "ernestyu",
+  "mode": "easy",
+  "order": 70,
+  "domains": [
+    "language"
+  ],
+  "tasks": [
+    "enhancement"
+  ],
+  "features": [
+    "text"
+  ],
+  "zh": {
+    "title": "卢森堡语零基础句子精读",
+    "summary": "从一个真实的卢森堡语句子出发，通过逐词解析、字面翻译、语法分析和句式变换，帮助零基础学习者逐步掌握语言。",
+    "keywords": [
+      "卢森堡语",
+      "零基础",
+      "句子精读",
+      "语法",
+      "逐词解析"
+    ],
+    "example": "从 Et ass eng Auer (mëttes). 这样的日常句子开始学习。可以修改讲解语言和目标语言，将配方用于其他外语的零基础学习。"
+  },
+  "en": {
+    "title": "Luxembourgish Sentence Analysis for Beginners",
+    "summary": "Learn Luxembourgish from individual sentences through word-by-word explanations, literal translation, grammar analysis, and sentence transformations.",
+    "keywords": [
+      "Luxembourgish",
+      "beginners",
+      "sentence analysis",
+      "grammar",
+      "language learning"
+    ],
+    "example": "Start with an everyday sentence such as Et ass eng Auer (mëttes). Adapt the explanation language and target language to learn other languages from scratch."
+  },
+  "inputs": [
+    {
+      "name": "Text",
+      "zh": "卢森堡语原句",
+      "en": "Original Luxembourgish sentence"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Explanation",
+      "zh": "句子深度解析",
+      "en": "Detailed sentence analysis"
+    }
+  ]
+}

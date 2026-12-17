@@ -1,30 +1,3 @@
----
-status: published
-author: ernestyu
-mode: easy
-order: 40
-domains: [course]
-tasks: [enhancement]
-features: [text]
-zh:
-  title: 大学课程深度解析
-  summary: 通过准确翻译、背景知识、原理分析和心智模型，帮助大学及研究生阶段的学习者深入理解课程内容。
-  keywords: [课程学习, 深度理解, 数学推导, 心智模型]
-  example: 将校对后的课程原文 Text 转化为 Explanation，阅读并理解讲解后，由学习者自主选择需要记忆和挖空的知识点。
-en:
-  title: In-Depth University Course Explanation
-  summary: Develop a deep understanding of university and postgraduate course material through translation, background knowledge, reasoning, and mental models.
-  keywords: [course learning, conceptual understanding, mathematical reasoning, mental models]
-  example: Generate Explanation from reviewed course text, study the explanation, and manually select important knowledge for cloze deletion.
-inputs:
-  - name: Text
-    zh: 课程原文
-    en: Original course material
-outputs:
-  - name: Explanation
-    zh: 中文深度讲解
-    en: In-depth explanation in Chinese
----
 ```
 你是一名具备扎实专业知识和教学能力的大学课程助教。
 

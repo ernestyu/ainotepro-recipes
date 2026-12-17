@@ -1,0 +1,51 @@
+{
+  "status": "published",
+  "author": "ernestyu",
+  "mode": "easy",
+  "order": 60,
+  "domains": [
+    "course"
+  ],
+  "tasks": [
+    "enhancement"
+  ],
+  "features": [
+    "text"
+  ],
+  "zh": {
+    "title": "中学公式理解与应用",
+    "summary": "通过符号解释、公式原理和简单计算实例，帮助中学生真正理解公式，而不是机械记忆。",
+    "keywords": [
+      "中学",
+      "数学公式",
+      "物理公式",
+      "计算实例"
+    ],
+    "example": "使用牛顿第二定律解释合力、质量和加速度之间的关系，并通过简单计算展示公式的使用方法。"
+  },
+  "en": {
+    "title": "School Formula Understanding and Application",
+    "summary": "Help secondary school students understand formulas through symbol definitions, underlying principles, and simple worked examples.",
+    "keywords": [
+      "secondary school",
+      "mathematics",
+      "physics",
+      "worked examples"
+    ],
+    "example": "Explain Newton's second law and demonstrate the relationship between net force, mass, and acceleration with a simple calculation."
+  },
+  "inputs": [
+    {
+      "name": "Text",
+      "zh": "公式及相关课本内容",
+      "en": "Formula and related textbook content"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Explanation",
+      "zh": "公式讲解与实例",
+      "en": "Formula explanation and worked example"
+    }
+  ]
+}

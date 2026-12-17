@@ -1,73 +1,52 @@
-# AINotePro Recipes / 公开配方库
+# AINotePro Recipes
 
-[AiNotePro 插件](https://github.com/ernestyu/AINotePro) 的公开提示词及说明。这里是公开配方的唯一维护位置，与插件私人 Library 和私人配置仓库独立。网站静态构建自动读取本仓库 main，无须另外维护索引。
+[简体中文](README.zh.md) · [AINotePro website](https://ainotepro.org/) · [Anki add-on](https://github.com/ernestyu/AINotePro)
 
-## 中文：新增配方
+A small collection of representative AI-assisted learning recipes for Anki. Each recipe is a practical example that learners can adapt to their own subjects, languages, and goals. This is the public recipe repository, not a private plugin Library export.
 
-在 recipes/ 下建立一个 UTF-8 Markdown 文件，例如 recipes/english-speaking-scenario.md。文件名即稳定 ID，使用小写英文字母、数字和词间单个连字符。每个配方独占一份文件，不需要导出 Library JSON。
+## Recipe index
 
-示例（下列正文只是格式示例，不是正式配方）：
+| Recipe | Application summary |
+| --- | --- |
+| University courses · [High-Fidelity Lecture Slide Transcription](recipes/university/lecture-slide-ocr/en.md) | Convert lecture screenshots into editable Anki content while preserving text, equations, tables, code, and logical structure. |
+| University courses · [In-Depth University Course Explanation](recipes/university/university-course-explanation/en.md) | Develop a deep understanding of university and postgraduate course material through translation, background knowledge, reasoning, and mental models. |
+| Secondary school · [School Science Concept Explanation](recipes/secondary-school/school-science-concept/en.md) | Help secondary school students understand scientific concepts and natural phenomena through terminology, clear explanations, and concrete examples. |
+| Secondary school · [School Formula Understanding and Application](recipes/secondary-school/school-formula-explanation/en.md) | Help secondary school students understand formulas through symbol definitions, underlying principles, and simple worked examples. |
+| Language learning · [Luxembourgish Sentence Analysis for Beginners](recipes/language-learning/luxembourgish-sentence-analysis/en.md) | Learn Luxembourgish from individual sentences through word-by-word explanations, literal translation, grammar analysis, and sentence transformations. |
+| Language learning · [In-Depth Vocabulary and Phrase Analysis](recipes/language-learning/vocabulary-analysis/en.md) | Transform unfamiliar words and phrases collected during reading into personalized vocabulary notes with pronunciation, definitions, word formation, derivatives, collocations, examples, and word distinctions. |
+| Speaking practice · [English Speaking Scenario Generation](recipes/speaking-practice/english-speaking-scenario/en.md) | Generate realistic everyday situations from an English sentence and its Chinese translation to practise active recall and spoken responses. |
+| Speaking practice · [English Speaking Insights and Example Expansion](recipes/speaking-practice/english-speaking-takeaway/en.md) | Analyse natural usage and conversational tone in context, and provide two example sentences for transferring the expression to new situations. |
 
-```markdown
----
-status: published
-author: ernestyu
-mode: advanced
-order: 10
-domains: [language]
-tasks: [enhancement, practice]
-features: [text]
-zh:
-  title: 口语情境
-  summary: 根据原句和翻译生成练习情境。
-  keywords: [口语, 情境]
-en:
-  title: Speaking scenario
-  summary: Generate a practice scenario from a sentence and its translation.
-  keywords: [speaking, scenario]
-inputs:
-  - {name: Text, zh: 原句, en: Original sentence}
-  - {name: Translation, zh: 中文翻译, en: Chinese translation}
-outputs:
-  - {name: Scenario, zh: 情境, en: Scenario}
----
-根据 {Text} 和 {Translation} 生成口语情境。
-{OUT:Scenario}
+## How to use
+
+Open the recipe in your preferred language and use the copy button on its fenced prompt block. In AINotePro, select the mode and map the fields described in the recipe directory's `meta.json`. Copy the prompt content only, without the fence markers. Translate or adapt the teaching language and examples to your learning goals as needed; the OCR recipe always preserves the source language.
+
+OCR is a separate Easy-mode pass: enable Image Recognition and transcribe Source to Text. Then personally compare the transcription with the screenshot and correct it before generating an explanation. The workflow does not use a machine OCR-review recipe or an automatic chain. Easy mode means one source/destination task per pass, not necessarily one note per batch.
+
+## Add or update a recipe
+
+Use the following structure:
+
+```text
+recipes/<category>/<stable-id>/
+  meta.json
+  en.md
+  zh.md
 ```
 
-正式发布必需 zh、en 各自的 title 和 summary，以及结束分隔线后的完整非空提示词。不要在 YAML 中填写 id 或 prompt。正文不加代码围栏，不改原文，包括空格、空行、缩进、HTML 标记、变量和输出要求；网站仅将 CRLF 转 LF。
+Categories: `university`, `secondary-school`, `language-learning`, `speaking-practice`. Choose the closest category. Use lowercase letters, digits and single hyphens for identifiers; the recipe ID is globally unique.
 
-可选字段：
-- status: published（默认）或 draft。草稿不进入网站，但 GitHub 仍公开。
-- author: 作者；order: 数值，小的排前，同序按 ID 排列。
-- mode: easy、advanced、audio、mixed；未填只在全部中显示。
-- domains: language、course、research、exam、other。
-- tasks: creation、enhancement、transformation、evaluation、practice。
-- features: text、ocr、audio。
-- zh/en 可分别添加 keywords（字符串数组）及 example（字符串）。
-- inputs/outputs: 有序数组，每项 name 必填、zh/en 说明选填；可省略或为空。
+- `meta.json` holds shared metadata. Required for published recipes: `en.title`, `en.summary`, `zh.title`, `zh.summary`. Optional: status (published default, or draft), author, mode (easy, advanced, audio, mixed), order, domains (language, course, research, exam, other), tasks (creation, enhancement, transformation, evaluation, practice), features (text, ocr, audio), language-specific keywords and example, and ordered inputs/outputs with name and optional en/zh descriptions. See an existing metadata file for an example. Do not duplicate the ID or prompt in metadata.
+- Each language Markdown file contains exactly one fenced code block with the complete prompt. The opening and closing lines are three backticks; no language tag or text outside the block. The fence is for Markdown display and copying, not part of the executable prompt.
+- Maintain both language versions. Preserve the approved source prompt, variables, field names, OUT directives, JSON/HTML contracts, examples, formatting and teaching purpose. Translate the counterpart faithfully; adapt the output explanation language explicitly where applicable. OCR preserves the original language and speaking scenarios remain English.
+- Add or update the two-column entry in **both** README indexes. The indexes are for navigation only; the website reads recipe directories directly.
 
-配方可独立使用；若多个配方按顺序补充字段，在说明中指出先后关系即可，不建立强制依赖。提示词修改须由作者批准。详细维护规则见 [AGENTS.md](AGENTS.md)。
+See [AGENTS.md](AGENTS.md) for the full maintenance rules.
 
-## 使用与网站更新
+## Website publication
 
-从网站配方详情复制完整提示词，在插件中按配方声明的模式配置实际输入、输出字段。这里保存的是提示词及元数据，而不是可直接通过 Load from GitHub 导入的私人 Library JSON。
+Approved recipes are committed to main. The website build reads a fixed snapshot of the public repository and displays the selected language prompt without its Markdown fence. From the website checkout, run `./scripts/publish.sh build-only` to validate, then `./scripts/publish.sh publish` when ready to deploy. A Git push alone does not publish the website. Drafts remain public in Git even though excluded from the website.
 
-将获准公开的文件提交到 main 后，在网站仓库运行：
+## License
 
-```bash
-./scripts/publish.sh build-only
-./scripts/publish.sh publish
-```
-
-前者仅验证构建，后者由作者在配置好正式目标后执行。日常发布也可直接运行 publish。网站读取本轮固定的公开 main 提交。无需修改网站代码，Git 推送不会自动上线。详见[网站维护指南](https://github.com/ernestyu/ainotepro-website/blob/main/README.md)。
-
-## English: add and use a recipe
-
-Create one UTF-8 file at recipes/<stable-id>.md using the bilingual YAML example above. Each published recipe requires English and Chinese titles and summaries and the full original prompt after the closing delimiter. All other fields are optional; keep IDs stable and use the listed taxonomy values. Do not wrap or edit the prompt. Drafts remain public in Git.
-
-Copy the prompt into AINotePro and configure its input and output fields. These Markdown files are not private Library JSON exports. Recipes may be used independently or in a documented sequence. Push approved content to main, then rebuild or publish from the website checkout using the commands above. There is no separate catalog or automatic deployment.
-
-## License / 许可
-
-Original recipes, prompts and documentation are licensed under [CC BY 4.0](LICENSE) unless stated otherwise. Attribute **AINotePro Recipes — ernestyu**, link the source and license, and indicate changes. Third-party materials retain their own licenses. The name and logo are not granted trademark rights under this license.
+Original prompts and documentation are licensed under [CC BY 4.0](LICENSE) unless stated otherwise. Attribute **AINotePro Recipes — ernestyu**, link the source and license, and indicate changes. Third-party material retains its own license. The name and logo do not grant trademark rights.

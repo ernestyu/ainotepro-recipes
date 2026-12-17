@@ -1,0 +1,55 @@
+{
+  "status": "published",
+  "author": "ernestyu",
+  "mode": "easy",
+  "order": 80,
+  "domains": [
+    "language"
+  ],
+  "tasks": [
+    "enhancement"
+  ],
+  "features": [
+    "text"
+  ],
+  "zh": {
+    "title": "外语生词与词组深度解析",
+    "summary": "将阅读中收集的生词和词组转化为包含发音、词义、构词、派生词、常见搭配、例句和易混淆词辨析的个性化词汇学习笔记。",
+    "keywords": [
+      "外语学习",
+      "生词",
+      "词组",
+      "词根",
+      "词族",
+      "阅读"
+    ],
+    "example": "将 resilient 或 brush off 等生词或词组保存到 Anki。Easy 模式读取 Text，若需要结合阅读语境，在同一输入字段附上标明的原句；另外保留书名或网页来源。"
+  },
+  "en": {
+    "title": "In-Depth Vocabulary and Phrase Analysis",
+    "summary": "Transform unfamiliar words and phrases collected during reading into personalized vocabulary notes with pronunciation, definitions, word formation, derivatives, collocations, examples, and word distinctions.",
+    "keywords": [
+      "vocabulary",
+      "phrases",
+      "reading",
+      "word formation",
+      "word families",
+      "language learning"
+    ],
+    "example": "Save a word such as resilient or a phrase such as brush off in Anki. In Easy mode, include the original sentence in the same input field when available; keep the book or webpage source separately."
+  },
+  "inputs": [
+    {
+      "name": "Text",
+      "zh": "待学习的生词或词组，可附上标明的原始语境",
+      "en": "Target word or phrase, optionally with its labelled original context"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "Explanation",
+      "zh": "词汇与词组深度解析",
+      "en": "Detailed vocabulary and phrase analysis"
+    }
+  ]
+}

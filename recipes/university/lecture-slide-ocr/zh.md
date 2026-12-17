@@ -1,30 +1,3 @@
----
-status: published
-author: ernestyu
-mode: easy
-order: 30
-domains: [course]
-tasks: [transformation]
-features: [ocr]
-zh:
-  title: 学术课件高保真转写
-  summary: 将课程截图转换为适合 Anki 的可编辑文本，保留原始文字、数学公式、表格、代码和逻辑结构。
-  keywords: [OCR, 课程课件, 数学公式, MathJax]
-  example: 将课程 PPT 截图保存在 Source 字段，开启图片识别，将转写结果写入 Text 字段，校对后用于后续知识解析。
-en:
-  title: High-Fidelity Lecture Slide Transcription
-  summary: Convert lecture screenshots into editable Anki content while preserving text, equations, tables, code, and logical structure.
-  keywords: [OCR, lecture slides, equations, MathJax]
-  example: Enable image recognition, transcribe a lecture screenshot from Source into Text, and review the result before further explanation.
-inputs:
-  - name: Source
-    zh: 课程截图
-    en: Lecture screenshot
-outputs:
-  - name: Text
-    zh: 可编辑的课件原文
-    en: Editable lecture content
----
 ```
 请精准识别提供的课程截图，将图片内容完整转写为适合 Anki 显示的 HTML + LaTeX 文本。
 
