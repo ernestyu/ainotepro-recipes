@@ -25,7 +25,7 @@ outputs:
     zh: 科学概念讲解
     en: Scientific concept explanation
 ---
-
+```
 请以九年级学生能够理解的方式，用中文准确、清晰地解释以下学习内容。
 
 {Source Field}
@@ -98,3 +98,4 @@ outputs:
 - 不添加寒暄或无关内容。
 
 仅输出适合直接写入 Anki 卡片背面的 HTML 内容。
+```
