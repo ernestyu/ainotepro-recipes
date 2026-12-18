@@ -1,0 +1,361 @@
+{
+  "format": "AINotePro.resources",
+  "schema_version": 1,
+  "resources": [
+    {
+      "id": "active-english",
+      "kind": "demo-deck",
+      "status": "published",
+      "category": "language-learning",
+      "order": 10,
+      "min_anki_version": "23.10",
+      "en": {
+        "title": "Active English Demo Deck",
+        "summary": "One complete example card for trying the Active English card presentation, media, and import flow.",
+        "description": "This is a small demonstration deck, not a complete vocabulary collection. Import it to inspect one real Anki card and its packaged resources, then decide whether this active-expression practice format suits your own learning workflow."
+      },
+      "zh": {
+        "title": "Active English 英语主动表达演示牌组",
+        "summary": "一张完整示例卡，用于体验 Active English 的卡片呈现、媒体与导入流程。",
+        "description": "这是一个轻量演示牌组，不是完整词库。导入后可以直接查看一张实际 Anki 卡片及其随包附带的资源，用来判断这种主动表达练习形式是否适合自己的学习流程。"
+      },
+      "package": {
+        "path": "decks/Active-English.apkg",
+        "bytes": 40042972,
+        "sha256": "a51f19968d7469842ad10338fb62c0f3b38cad66d2bac9bd2c283654b1872c13"
+      },
+      "previews": [],
+      "related_recipe_ids": []
+    },
+    {
+      "id": "english-speaking-scenario",
+      "kind": "recipe",
+      "status": "published",
+      "category": "language-learning",
+      "order": 10,
+      "mode": "advanced",
+      "inputs": [
+        {
+          "name": "Text",
+          "zh": "目标英文句子",
+          "en": "Target English sentence"
+        },
+        {
+          "name": "Translation",
+          "zh": "中文翻译",
+          "en": "Chinese translation"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Scenario",
+          "zh": "口语练习情境",
+          "en": "Speaking practice scenario"
+        }
+      ],
+      "en": {
+        "title": "English Speaking Scenario Generation",
+        "summary": "Generate realistic everyday situations from an English sentence and its Chinese translation to practise active recall and spoken responses.",
+        "prompt": {
+          "path": "recipes/language-learning/english-speaking-scenario/en.md",
+          "bytes": 2636,
+          "sha256": "f93bc56151b2fcf3b76107029ace21e6638873182ab27da3c477057f5962ec47"
+        }
+      },
+      "zh": {
+        "title": "英语口语情境生成",
+        "summary": "根据英语原句及中文翻译，生成能够自然引出目标表达的日常口语情境，用于主动回忆与口语练习。",
+        "prompt": {
+          "path": "recipes/language-learning/english-speaking-scenario/zh.md",
+          "bytes": 2350,
+          "sha256": "7b6d1df4c12b39cefbcd48746d2a3c1fc3fb21f95da37560107de2ceff406366"
+        }
+      }
+    },
+    {
+      "id": "english-speaking-takeaway",
+      "kind": "recipe",
+      "status": "published",
+      "category": "language-learning",
+      "order": 20,
+      "mode": "advanced",
+      "inputs": [
+        {
+          "name": "Text",
+          "zh": "目标英文句子",
+          "en": "Target English sentence"
+        },
+        {
+          "name": "Scenario",
+          "zh": "口语练习情境",
+          "en": "Speaking practice scenario"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Takeaway",
+          "zh": "核心口语亮点及拓展例句",
+          "en": "Key speaking insight and additional examples"
+        }
+      ],
+      "en": {
+        "title": "English Speaking Insights and Example Expansion",
+        "summary": "Analyse natural usage and conversational tone in context, and provide two example sentences for transferring the expression to new situations.",
+        "prompt": {
+          "path": "recipes/language-learning/english-speaking-takeaway/en.md",
+          "bytes": 2652,
+          "sha256": "e6617a6cc973b7062a7d9c344aa9723c92238881335852bcd857e1a3ebb75e58"
+        }
+      },
+      "zh": {
+        "title": "英语口语亮点解析与例句拓展",
+        "summary": "结合目标英文句子与口语情境，分析核心表达的地道用法、交际功能和语气，并通过两个例句训练表达迁移能力。",
+        "prompt": {
+          "path": "recipes/language-learning/english-speaking-takeaway/zh.md",
+          "bytes": 2856,
+          "sha256": "de1fd72b8e80442d558aa3c96d00d18a607dbb66be3662fc586ff0a738bca927"
+        }
+      }
+    },
+    {
+      "id": "luxembourgish-sentence-analysis",
+      "kind": "recipe",
+      "status": "published",
+      "category": "language-learning",
+      "order": 70,
+      "mode": "easy",
+      "inputs": [
+        {
+          "name": "Text",
+          "zh": "卢森堡语原句",
+          "en": "Original Luxembourgish sentence"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Explanation",
+          "zh": "句子深度解析",
+          "en": "Detailed sentence analysis"
+        }
+      ],
+      "en": {
+        "title": "Luxembourgish Sentence Analysis for Beginners",
+        "summary": "Learn Luxembourgish from individual sentences through word-by-word explanations, literal translation, grammar analysis, and sentence transformations.",
+        "prompt": {
+          "path": "recipes/language-learning/luxembourgish-sentence-analysis/en.md",
+          "bytes": 4930,
+          "sha256": "6e8ab34f583f24a95730e2fead129cd753a25366503e802d8d6d8a992aa9fbcf"
+        }
+      },
+      "zh": {
+        "title": "卢森堡语零基础句子精读",
+        "summary": "从一个真实的卢森堡语句子出发，通过逐词解析、字面翻译、语法分析和句式变换，帮助零基础学习者逐步掌握语言。",
+        "prompt": {
+          "path": "recipes/language-learning/luxembourgish-sentence-analysis/zh.md",
+          "bytes": 5318,
+          "sha256": "ac958f9d952644bcecd63324d27d960b078d67430f52f5f90c20c96172d73ce4"
+        }
+      }
+    },
+    {
+      "id": "vocabulary-analysis",
+      "kind": "recipe",
+      "status": "published",
+      "category": "language-learning",
+      "order": 80,
+      "mode": "easy",
+      "inputs": [
+        {
+          "name": "Text",
+          "zh": "待学习的生词或词组，可附上标明的原始语境",
+          "en": "Target word or phrase, optionally with its labelled original context"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Explanation",
+          "zh": "词汇与词组深度解析",
+          "en": "Detailed vocabulary and phrase analysis"
+        }
+      ],
+      "en": {
+        "title": "In-Depth Vocabulary and Phrase Analysis",
+        "summary": "Transform unfamiliar words and phrases collected during reading into personalized vocabulary notes with pronunciation, definitions, word formation, derivatives, collocations, examples, and word distinctions.",
+        "prompt": {
+          "path": "recipes/language-learning/vocabulary-analysis/en.md",
+          "bytes": 4013,
+          "sha256": "d0c0ae1f9f6e86684c43acb345208afb539e891b9b4c17cb62d3fc3d4583867c"
+        }
+      },
+      "zh": {
+        "title": "外语生词与词组深度解析",
+        "summary": "将阅读中收集的生词和词组转化为包含发音、词义、构词、派生词、常见搭配、例句和易混淆词辨析的个性化词汇学习笔记。",
+        "prompt": {
+          "path": "recipes/language-learning/vocabulary-analysis/zh.md",
+          "bytes": 4719,
+          "sha256": "dba653734b3d77942420415c7ad2ef6ce439041c269c1cd50af1ab9e7d20c536"
+        }
+      }
+    },
+    {
+      "id": "school-science-concept",
+      "kind": "recipe",
+      "status": "published",
+      "category": "secondary-school",
+      "order": 50,
+      "mode": "easy",
+      "inputs": [
+        {
+          "name": "Text",
+          "zh": "课本原文或科学概念",
+          "en": "Textbook content or scientific concept"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Explanation",
+          "zh": "科学概念讲解",
+          "en": "Scientific concept explanation"
+        }
+      ],
+      "en": {
+        "title": "School Science Concept Explanation",
+        "summary": "Help secondary school students understand scientific concepts and natural phenomena through terminology, clear explanations, and concrete examples.",
+        "prompt": {
+          "path": "recipes/secondary-school/school-science-concept/en.md",
+          "bytes": 3019,
+          "sha256": "836316e6dbe852d3b1f8b5af5b102ca894f0e3c89e54531892b8b3d24605e10f"
+        }
+      },
+      "zh": {
+        "title": "中学科学概念解析",
+        "summary": "通过关键词解释、概念描述和具体实例，帮助中学生理解课本中的科学知识和自然现象。",
+        "prompt": {
+          "path": "recipes/secondary-school/school-science-concept/zh.md",
+          "bytes": 3095,
+          "sha256": "a8b92e449909a98a3e6264a08cf40ba09e99b88696b13db24372b23a4a6c7d50"
+        }
+      }
+    },
+    {
+      "id": "school-formula-explanation",
+      "kind": "recipe",
+      "status": "published",
+      "category": "secondary-school",
+      "order": 60,
+      "mode": "easy",
+      "inputs": [
+        {
+          "name": "Text",
+          "zh": "公式及相关课本内容",
+          "en": "Formula and related textbook content"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Explanation",
+          "zh": "公式讲解与实例",
+          "en": "Formula explanation and worked example"
+        }
+      ],
+      "en": {
+        "title": "School Formula Understanding and Application",
+        "summary": "Help secondary school students understand formulas through symbol definitions, underlying principles, and simple worked examples.",
+        "prompt": {
+          "path": "recipes/secondary-school/school-formula-explanation/en.md",
+          "bytes": 2728,
+          "sha256": "01f03c629b99278d29b2f86b601cfbfe7ce28f8cb863b8db886db2b55e1cc25b"
+        }
+      },
+      "zh": {
+        "title": "中学公式理解与应用",
+        "summary": "通过符号解释、公式原理和简单计算实例，帮助中学生真正理解公式，而不是机械记忆。",
+        "prompt": {
+          "path": "recipes/secondary-school/school-formula-explanation/zh.md",
+          "bytes": 2918,
+          "sha256": "9cfec3ac2e41e27da24bf540a39e599653c0937a8168dbd3d93eea9de79b01c8"
+        }
+      }
+    },
+    {
+      "id": "lecture-slide-ocr",
+      "kind": "recipe",
+      "status": "published",
+      "category": "university-courses",
+      "order": 30,
+      "mode": "easy",
+      "inputs": [
+        {
+          "name": "Source",
+          "zh": "课程截图",
+          "en": "Lecture screenshot"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Text",
+          "zh": "可编辑的课件原文",
+          "en": "Editable lecture content"
+        }
+      ],
+      "en": {
+        "title": "High-Fidelity Lecture Slide Transcription",
+        "summary": "Convert lecture screenshots into editable Anki content while preserving text, equations, tables, code, and logical structure.",
+        "prompt": {
+          "path": "recipes/university-courses/lecture-slide-ocr/en.md",
+          "bytes": 2183,
+          "sha256": "453fec13f4d5e33114239f865901e9c29948644f1a828ccd7119d353ffb4a5a5"
+        }
+      },
+      "zh": {
+        "title": "学术课件高保真转写",
+        "summary": "将课程截图转换为适合 Anki 的可编辑文本，保留原始文字、数学公式、表格、代码和逻辑结构。",
+        "prompt": {
+          "path": "recipes/university-courses/lecture-slide-ocr/zh.md",
+          "bytes": 2175,
+          "sha256": "a962b9f92aa39c216618cd43714afb8dd582df1f9c08a195ac7a5294f64abdc1"
+        }
+      }
+    },
+    {
+      "id": "university-course-explanation",
+      "kind": "recipe",
+      "status": "published",
+      "category": "university-courses",
+      "order": 40,
+      "mode": "easy",
+      "inputs": [
+        {
+          "name": "Text",
+          "zh": "课程原文",
+          "en": "Original course material"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Explanation",
+          "zh": "中文深度讲解",
+          "en": "In-depth explanation in English"
+        }
+      ],
+      "en": {
+        "title": "In-Depth University Course Explanation",
+        "summary": "Develop a deep understanding of university and postgraduate course material through translation, background knowledge, reasoning, and mental models.",
+        "prompt": {
+          "path": "recipes/university-courses/university-course-explanation/en.md",
+          "bytes": 3868,
+          "sha256": "c2f4754f49ceb452c92d171adf3a812fb020ffad804c524d9c57c85027b8550d"
+        }
+      },
+      "zh": {
+        "title": "大学课程深度解析",
+        "summary": "通过准确翻译、背景知识、原理分析和心智模型，帮助大学及研究生阶段的学习者深入理解课程内容。",
+        "prompt": {
+          "path": "recipes/university-courses/university-course-explanation/zh.md",
+          "bytes": 4020,
+          "sha256": "843fda1b6ee96246cb3b6a293a020a52d9da8020674871cc4fcc2af4ce963dc7"
+        }
+      }
+    }
+  ]
+}
