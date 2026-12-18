@@ -2,9 +2,9 @@
 
 ## 1. Purpose and authorization
 
-Read [README.md](README.md), [INDEX.md](INDEX.md), [DECKS.md](DECKS.md), [docs/resources-catalogue-contract-v1.md](docs/resources-catalogue-contract-v1.md), and their Chinese counterparts first. This repository is the sole public source of recipes and demo decks, separate from private plugin Libraries and configuration repositories. Prefer a small number of representative and reusable real learning examples rather than attempting to cover every subject or task. Publish only content explicitly authorized by the author. Never import or sync a private Library automatically.
+Read [README.md](README.md), [INDEX.md](INDEX.md), [DECKS.md](DECKS.md), [RESOURCES.md](RESOURCES.md), [docs/resources-catalogue-contract-v1.md](docs/resources-catalogue-contract-v1.md), and their Chinese counterparts first. This repository is the sole public source of recipes and demo decks, separate from private plugin Libraries and configuration repositories. Prefer a small number of representative and reusable real learning examples rather than attempting to cover every subject or task. Publish only content explicitly authorized by the author. Never import or sync a private Library automatically.
 
-## 2. Recipes, demo decks, and generated catalogue
+## 2. Recipes, demo decks, and public catalogue
 
 Each recipe has its own `recipes/<category>/<id>/` directory containing `meta.json`, `en.md`, and `zh.md`. The current categories are `university-courses`, `secondary-school`, and `language-learning`. For a recipe, the two directory segments are the sole source of its category and stable ID. Do not add duplicate `id` or `category` fields to recipe metadata.
 
@@ -24,10 +24,10 @@ Each recipe is independently usable. Do not introduce mandatory dependencies, au
 
 ## 5. Agent workflow for recipes and demo decks
 
-1. Read the existing categories, recipes, demo decks, indexes, catalogue contract, and the author's authorization. Check for duplicate teaching purposes.
+1. Read the existing categories, recipes, demo decks, indexes, catalogue contract, resource guide, and the author's authorization. Check for duplicate teaching purposes.
 2. For a recipe, confirm its directory-derived stable ID/category, mode, fields, metadata, and both complete prompts. For a deck, confirm metadata-derived stable ID/category, package path, exact byte count, SHA-256, compatibility, localized description, previews, and linked recipes.
 3. Create the authorized files in the appropriate location. Update both human indexes and the matching root `resources.json` entry in the same change.
-4. Before deletion or renaming, check website references, indexes, package metadata paths, generated catalogue identity, and plugin compatibility; repair affected references as necessary. Preserve unrelated resources.
+4. Before deletion or renaming, check website references, indexes, package metadata paths, catalogue identity, and plugin compatibility; repair affected references as necessary. Preserve unrelated resources.
 5. Check the Git diff, metadata JSON, directory structure, prompt fence integrity, index coverage/links, package checksum, and catalogue consistency. Commit authorized changes to main. Do not introduce content certification, mandatory plugin testing, CI, or extra approval mechanisms.
 
 ## 6. Publication, privacy, and licensing

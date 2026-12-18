@@ -33,12 +33,12 @@ recipes/<分类>/<稳定ID>/
   zh.md
 ```
 
-分类：大学课程 `university-courses`，中学课程 `secondary-school`，外语学习 `language-learning`（包括词汇学习、句子解析和口语训练）。一级目录按学习领域或教育阶段分类，不按具体学习方法或处理任务分类；二级目录为单个配方。ID 使用小写英文字母、数字和单个词间连字符，全仓库唯一。
+分类：大学课程 `university-courses`，中学课程 `secondary-school`，外语学习 `language-learning`（包括词汇学习、句子解析和口语训练）。一级目录按学习领域或教育阶段分类，不按具体学习方法或处理任务分类；二级目录为单个配方。ID 使用小写英文字母、数字和单个词间连字符，全仓库唯一。配方的 ID 与 category 只由这两个目录段得出，`meta.json` 不重复填写。
 
 - `meta.json` 保存共享元数据；正式配方须包含 en.title、en.summary、zh.title、zh.summary。可选字段：status（published 默认或 draft）、author、mode（easy、advanced、audio、mixed）、order、domains（language、course、research、exam、other）、tasks（creation、enhancement、transformation、evaluation、practice）、features（text、ocr、audio）、各语言 keywords 与 example、有序 inputs/outputs（name 必填、en/zh 说明选填）。参考已有文件；不重复填写 ID 或正文。
 - `en.md`、`zh.md` 各自只包含一个三反引号代码围栏，里面放完整提示词。围栏外不再加入正文或说明，不加语言标识；围栏仅用于 Markdown 展示和一键复制，不属于实际提示词。
 - 保持两个语言版本。原始获准提示词、变量、字段名、OUT 指令、JSON/HTML 合同、例子、缩进和教学目标不得擅改。忠实翻译另一语言版本；必要时明确调整讲解输出语言，OCR 不翻译原文，口语情境仍输出英语。
-- 新增、重命名或删除时同步维护 [INDEX.md](INDEX.md) 与 [INDEX.zh.md](INDEX.zh.md) 中的两列索引表。索引仅用于人工导航，网站直接读取配方目录。
+- 新增、重命名或删除时同步维护 [INDEX.md](INDEX.md) 与 [INDEX.zh.md](INDEX.zh.md) 中的两列索引表，并在同一次提交中更新根目录 `resources.json` 的对应正式配方条目。索引面向读者；`resources.json` 才是插件接口。
 
 ## 新增或修改演示牌组
 
@@ -49,9 +49,13 @@ decks/<包文件名>.apkg
 decks/<稳定ID>.meta.json
 ```
 
-元数据中的稳定 ID 使用小写英文字母、数字和单个词间连字符，全仓库唯一；包文件名可以使用不同的面向用户名称。正式元数据须包含 `id`、`kind: "demo-deck"`、`status: "published"`、`min_anki_version`，以及包含 `path`、`bytes`、`sha256` 的 `package` 对象，并提供完整的中英文标题、摘要和说明。可选字段包括 `order`、`updated`、`note_count`、`card_count`、预览图和关联配方 ID。每次修改正式演示牌组时，都同步维护两个演示牌组索引。不得提交密钥、个人学习数据或未经核验校验值的包。
+元数据中的稳定 ID 与 category 是牌组公开身份；包文件名和未来目录布局可以不同。正式元数据须包含 `id`、`category`、`kind: "demo-deck"`、`status: "published"`、`min_anki_version`，以及包含 `path`、`bytes`、`sha256` 的 `package` 对象，并提供完整的中英文标题、摘要和说明。可选字段包括 `order`、`updated`、`note_count`、`card_count`、预览图和关联配方 ID。每次修改正式演示牌组时，都同步维护两个演示牌组索引和根目录 `resources.json` 中的对应条目。Resource 页面读取 catalogue 条目，不直接读取牌组旁车 metadata。不得提交密钥、个人学习数据或未经核验校验值的包。
 
 详细维护规则见 [AGENTS.md](AGENTS.md)。
+
+## 资源目录维护
+
+日常维护步骤见 [RESOURCES.zh.md](RESOURCES.zh.md)，字段与限制以 [v1 contract](docs/resources-catalogue-contract-v1.md) 为准。维护 `resources.json` 不需要 generator、历史版本号或特殊发布流程。
 
 ## 网站更新
 

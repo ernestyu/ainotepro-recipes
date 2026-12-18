@@ -33,12 +33,12 @@ recipes/<category>/<stable-id>/
   zh.md
 ```
 
-Categories: `university-courses`, `secondary-school`, `language-learning` (including vocabulary, sentence analysis, and speaking practice). Choose a learning domain or educational stage, not a learning method or processing task. Use lowercase letters, digits and single hyphens for identifiers; the recipe ID is globally unique.
+Categories: `university-courses`, `secondary-school`, `language-learning` (including vocabulary, sentence analysis, and speaking practice). Choose a learning domain or educational stage, not a learning method or processing task. Use lowercase letters, digits and single hyphens for identifiers; the recipe ID is globally unique. Its ID and category come only from the two directory segments; do not duplicate either field in `meta.json`.
 
 - `meta.json` holds shared metadata. Required for published recipes: `en.title`, `en.summary`, `zh.title`, `zh.summary`. Optional: status (published default, or draft), author, mode (easy, advanced, audio, mixed), order, domains (language, course, research, exam, other), tasks (creation, enhancement, transformation, evaluation, practice), features (text, ocr, audio), language-specific keywords and example, and ordered inputs/outputs with name and optional en/zh descriptions. See an existing metadata file for an example. Do not duplicate the ID or prompt in metadata.
 - Each language Markdown file contains exactly one fenced code block with the complete prompt. The opening and closing lines are three backticks; no language tag or text outside the block. The fence is for Markdown display and copying, not part of the executable prompt.
 - Maintain both language versions. Preserve the approved source prompt, variables, field names, OUT directives, JSON/HTML contracts, examples, formatting and teaching purpose. Translate the counterpart faithfully; adapt the output explanation language explicitly where applicable. OCR preserves the original language and speaking scenarios remain in English.
-- Add or update the two-column entry in **both** standalone indexes ([INDEX.md](INDEX.md) and [INDEX.zh.md](INDEX.zh.md)). The indexes are for navigation only; the website reads recipe directories directly.
+- Add or update the two-column entry in **both** standalone indexes ([INDEX.md](INDEX.md) and [INDEX.zh.md](INDEX.zh.md)). Update the matching published recipe entry in root `resources.json` in the same commit. The indexes are for people; `resources.json` is the plugin interface.
 
 ## Add or update a demo deck
 
@@ -49,9 +49,13 @@ decks/<package-filename>.apkg
 decks/<stable-id>.meta.json
 ```
 
-The stable ID in the metadata is lowercase and globally unique. The package may keep a different user-facing filename. Published metadata requires `id`, `kind: "demo-deck"`, `status: "published"`, `min_anki_version`, a `package` object containing `path`, `bytes`, and `sha256`, and complete `en`/ `zh` title, summary, and description. Optional values include `order`, `updated`, `note_count`, `card_count`, previews, and related recipe IDs. Update both demo-deck indexes whenever a published demo changes. Do not publish secrets, personal study data, or an unverified package checksum.
+The stable ID and category in the metadata are the deck's public identity; package filenames and future directory layout may differ. Published metadata requires `id`, `category`, `kind: "demo-deck"`, `status: "published"`, `min_anki_version`, a `package` object containing `path`, `bytes`, and `sha256`, and complete `en`/ `zh` title, summary, and description. Optional values include `order`, `updated`, `note_count`, `card_count`, previews, and related recipe IDs. Update both demo-deck indexes and the matching root `resources.json` entry in the same commit. The Resource tab consumes the catalogue entry, not a deck sidecar directly. Do not publish secrets, personal study data, or an unverified package checksum.
 
 See [AGENTS.md](AGENTS.md) for the full maintenance rules.
+
+## Resource catalogue maintenance
+
+See [RESOURCES.md](RESOURCES.md) for the practical checklist and [the v1 contract](docs/resources-catalogue-contract-v1.md) for the exact fields and limits. `resources.json` is maintained with public content; it does not require a generator, historical version counter, or special release workflow.
 
 ## Website publication
 
