@@ -7,7 +7,6 @@
   "required": [
     "format",
     "schema_version",
-    null,
     "resources"
   ],
   "properties": {
