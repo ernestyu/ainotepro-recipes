@@ -7,7 +7,7 @@
   "required": [
     "format",
     "schema_version",
-    "catalog_version",
+    null,
     "resources"
   ],
   "properties": {
@@ -16,11 +16,6 @@
     },
     "schema_version": {
       "const": 1
-    },
-    "catalog_version": {
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 2147483647
     },
     "resources": {
       "type": "array",

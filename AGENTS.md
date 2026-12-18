@@ -10,7 +10,7 @@ Each recipe has its own `recipes/<category>/<id>/` directory containing `meta.js
 
 A published demo deck consists of its `.apkg` package and a sidecar `*.meta.json`. The sidecar `id` and `category` are its stable catalogue identity; package or sidecar directories are only maintenance layout. It must identify the package path, exact byte size, SHA-256 checksum, minimum Anki version, and complete English/Chinese title, summary, and description. A demo deck with missing, stale, or unverified package metadata is not published.
 
-Root `resources.json` is the one permitted global machine-readable index. It is a generated public catalogue, not a private Library export and never a second hand-maintained truth. Its complete contract is [docs/resources-catalogue-contract-v1.md](docs/resources-catalogue-contract-v1.md) and [schemas/resources.schema.v1.json](schemas/resources.schema.v1.json). Do not add any other global machine-readable resource index.
+Root `resources.json` is the one permitted global machine-readable index. It is a public catalogue, not a private Library export. Maintain it in the same commit as changed public resources and their metadata; it may be hand-maintained or produced by a future convenience tool. Its complete contract is [docs/resources-catalogue-contract-v1.md](docs/resources-catalogue-contract-v1.md) and [schemas/resources.schema.v1.json](schemas/resources.schema.v1.json). Do not add any other global machine-readable resource index.
 
 ## 3. Bilingual and complete prompts
 
@@ -26,9 +26,9 @@ Each recipe is independently usable. Do not introduce mandatory dependencies, au
 
 1. Read the existing categories, recipes, demo decks, indexes, catalogue contract, and the author's authorization. Check for duplicate teaching purposes.
 2. For a recipe, confirm its directory-derived stable ID/category, mode, fields, metadata, and both complete prompts. For a deck, confirm metadata-derived stable ID/category, package path, exact byte count, SHA-256, compatibility, localized description, previews, and linked recipes.
-3. Create the authorized files in the appropriate location. Update both human indexes. When the generator exists, regenerate and validate root `resources.json` in the same change.
+3. Create the authorized files in the appropriate location. Update both human indexes and the matching root `resources.json` entry in the same change.
 4. Before deletion or renaming, check website references, indexes, package metadata paths, generated catalogue identity, and plugin compatibility; repair affected references as necessary. Preserve unrelated resources.
-5. Check the Git diff, metadata JSON, directory structure, prompt fence integrity, index coverage/links, package checksum, and generated catalogue validation. Commit authorized changes to main. Do not introduce content certification, mandatory plugin testing, CI, or extra approval mechanisms.
+5. Check the Git diff, metadata JSON, directory structure, prompt fence integrity, index coverage/links, package checksum, and catalogue consistency. Commit authorized changes to main. Do not introduce content certification, mandatory plugin testing, CI, or extra approval mechanisms.
 
 ## 6. Publication, privacy, and licensing
 
