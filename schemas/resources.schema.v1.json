@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ernestyu/ainotepro-recipes/blob/main/schemas/resources.schema.v1.json",
+  "title": "AINotePro public resources catalogue v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "schema_version",
+    "catalog_version",
+    "resources"
+  ],
+  "properties": {
+    "format": {
+      "const": "AINotePro.resources"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "catalog_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "resources": {
+      "type": "array",
+      "maxItems": 250,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/recipe"
+          },
+          {
+            "$ref": "#/$defs/demoDeck"
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "category": {
+      "enum": [
+        "language-learning",
+        "secondary-school",
+        "university-courses"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "repoPath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*\\\\)[A-Za-z0-9][A-Za-z0-9._/-]{0,255}$"
+    },
+    "displayText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "\\S"
+    },
+    "localizedSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "summary"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/displayText",
+          "maxLength": 160
+        },
+        "summary": {
+          "$ref": "#/$defs/displayText",
+          "maxLength": 500
+        }
+      }
+    },
+    "promptAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/repoPath"
+            },
+            {
+              "pattern": "^recipes/"
+            }
+          ]
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 524288
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/displayText",
+          "maxLength": 100
+        },
+        "en": {
+          "$ref": "#/$defs/displayText",
+          "maxLength": 300
+        },
+        "zh": {
+          "$ref": "#/$defs/displayText",
+          "maxLength": 300
+        }
+      }
+    },
+    "recipeLocale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "summary",
+        "prompt"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/displayText",
+          "maxLength": 160
+        },
+        "summary": {
+          "$ref": "#/$defs/displayText",
+          "maxLength": 500
+        },
+        "prompt": {
+          "$ref": "#/$defs/promptAsset"
+        }
+      }
+    },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "status",
+        "category",
+        "order",
+        "mode",
+        "inputs",
+        "outputs",
+        "en",
+        "zh"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "recipe"
+        },
+        "status": {
+          "const": "published"
+        },
+        "category": {
+          "$ref": "#/$defs/category"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "mode": {
+          "enum": [
+            "easy",
+            "advanced",
+            "audio",
+            "mixed"
+          ]
+        },
+        "inputs": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "en": {
+          "$ref": "#/$defs/recipeLocale"
+        },
+        "zh": {
+          "$ref": "#/$defs/recipeLocale"
+        }
+      }
+    },
+    "deckLocale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "summary",
+        "description"
+      ],
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/displayText",
+          "maxLength": 160
+        },
+        "summary": {
+          "$ref": "#/$defs/displayText",
+          "maxLength": 500
+        },
+        "description": {
+          "$ref": "#/$defs/displayText",
+          "maxLength": 4000
+        }
+      }
+    },
+    "packageAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/repoPath"
+            },
+            {
+              "pattern": "^decks/"
+            }
+          ]
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 536870912
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "preview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slot",
+        "path",
+        "bytes",
+        "sha256",
+        "mime"
+      ],
+      "properties": {
+        "slot": {
+          "enum": [
+            "front",
+            "back"
+          ]
+        },
+        "path": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/repoPath"
+            },
+            {
+              "pattern": "^decks/"
+            }
+          ]
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2097152
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "mime": {
+          "enum": [
+            "image/png",
+            "image/jpeg",
+            "image/webp"
+          ]
+        }
+      }
+    },
+    "demoDeck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "status",
+        "category",
+        "order",
+        "min_anki_version",
+        "en",
+        "zh",
+        "package",
+        "previews",
+        "related_recipe_ids"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "demo-deck"
+        },
+        "status": {
+          "const": "published"
+        },
+        "category": {
+          "$ref": "#/$defs/category"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "min_anki_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+(?:\\.[0-9]+)?$",
+          "maxLength": 32
+        },
+        "en": {
+          "$ref": "#/$defs/deckLocale"
+        },
+        "zh": {
+          "$ref": "#/$defs/deckLocale"
+        },
+        "package": {
+          "$ref": "#/$defs/packageAsset"
+        },
+        "previews": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/preview"
+          }
+        },
+        "related_recipe_ids": {
+          "type": "array",
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "use_case_url": {
+          "type": "string",
+          "pattern": "^https://ainotepro\\.org/[A-Za-z0-9._~:/?#\\[\\]@!$&'()*+,;=%-]{0,2000}$",
+          "maxLength": 2048
+        },
+        "note_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "card_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        }
+      }
+    }
+  }
+}
