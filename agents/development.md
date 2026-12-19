@@ -10,6 +10,10 @@ Work within the approved contract. If implementation reveals an unresolved publi
 
 Do not introduce an automated publication flow, CI gate, external service, database, new private-data path, or plugin/website behavior change unless it is explicitly authorized.
 
+## Website boundary
+
+Do not create, edit, translate, or package recipes or demo decks in the website repository. This repository remains the sole content source. If a change requires website code to read a new contract, stop after documenting the required consumer change and obtain separately scoped authorization in the website project; do not make that website change as part of this repository task.
+
 ## Resource work
 
 Preserve approved prompts, bilingual files, stable identity, published paths, and the existing catalogue contract. When adding or changing a deck, verify the package path, byte count, SHA-256, compatibility declaration, bilingual metadata, previews, and linked resources as applicable. Update the relevant human indexes and `resources.json` in the same change.

@@ -24,6 +24,10 @@ A significant change is one that changes a public contract, public resource iden
 
 A new or revised author-approved recipe, a bilingual translation, a normal demo-deck addition that follows the existing contract, or a matching index/catalogue update is routine maintenance. It does not require a SPEC or architecture review. It still requires the checks in the resource-maintenance section below.
 
+## Website boundary
+
+The AINotePro website is a display-only consumer of this public repository. Recipes, translations, demo decks, resource metadata, indexes, and `resources.json` are created and maintained here, never in the website repository. The website may read a fixed public commit and render its selected language or resource metadata; it must not create, rewrite, translate, synchronize, package, or publish a recipe or demo deck on this repository's behalf. Website code changes belong to the website project and require separately scoped authorization.
+
 ## Shared authorization and safety boundaries
 
 1. User decisions override agent proposals, Issues, checkboxes, SPEC status words, audit conclusions, and old documents. An Issue or a SPEC written by an agent never authorizes implementation.

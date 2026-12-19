@@ -2,6 +2,10 @@
 
 **Purpose:** This is a governance workflow for significant repository changes. It is not a content-quality rubric and does not turn ordinary recipe maintenance into a multi-stage project.
 
+## Website boundary
+
+This repository is the only source of public recipe and demo-deck content. The website is a read-only display consumer: it reads a fixed public repository commit and renders the available content. It is not an authoring, translation, synchronization, or deck-publication channel. Do not solve a repository-content request by changing website files, and do not solve a website-display request by altering resource content unless the user separately authorizes that content change.
+
 ## 1. Change classification
 
 Before work begins, classify the request.
